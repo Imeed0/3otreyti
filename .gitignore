@@ -1,0 +1,95 @@
+# Dependencies
+node_modules/
+/.pnp
+.pnp.js
+
+# Testing
+/coverage
+
+# Production
+/build
+/dist
+/release
+
+# Misc
+.DS_Store
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# 🔒 SENSIBLE - Ne JAMAIS commit
+*.key
+*.pem
+*.p12
+*.jks
+*.keystore
+serviceAccountKey.json
+google-services.json
+GoogleService-Info.plist
+
+# Supabase secrets
+.env.supabase
+supabase/.env
+
+# API Keys et Tokens
+**/secrets/
+**/credentials/
+**/.secrets/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.swp
+*.swo
+*~
+
+# History
+.history/
+
+# Electron
+electron/dist
+electron/out
+
+# TypeScript
+*.tsbuildinfo
+
+# Supabase
+.supabase/
+supabase/
+supabase/.temp/
+supabase/config.toml
+
+# Electron
+electron/
+electron/dist
+electron/out
+
+# Android (Capacitor)
+android/
+android/app/release/
+android/app/debug/
+android/app/*.apk
+android/app/*.aab
+android/.gradle/
+android/local.properties
+android/key.properties
+android/app/google-services.json
+android/app/src/*/res/values/secrets.xml
+
+# iOS (si vous ajoutez plus tard)
+ios/
+ios/App/Pods/
+ios/App/*.mobileprovision
+ios/App/*.p12
+
+# OS
+Thumbs.db

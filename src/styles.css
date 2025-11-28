@@ -1,0 +1,479 @@
+/* Modern fresh theme for food commerce */
+:root{
+  /* Base palette */
+  --bg:#f7f7f9; /* clean light gray */
+  --surface:#ffffff;
+  --text:#0f172a; /* slate-900 */
+  --muted:#475569; /* slate-600 */
+  --primary:#ff751f; /* orange */
+  --primary-700:#e66510; /* darker orange */
+  --accent:#f59e0b; /* amber-500 */
+  --danger:#ef4444; /* red-500 */
+  --warn:#f59e0b; /* amber-500 */
+  --border:#e5e7eb; /* gray-200 */
+  --ring: rgba(255,117,31,.25);
+
+  /* Background accents */
+  --bg-mint: rgba(255,117,31,0.08); /* orange @ 8% */
+  --bg-amber: rgba(245,158,11,0.08); /* amber-500 @ 8% */
+  --bg-top: #f8fafc; /* slightly brighter top */
+  --bg-bottom: #f7f7f9; /* base */
+}
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0; color:var(--text);
+  font-family:'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+  line-height:1.6;
+  /* Layered soft gradients for a fresh food vibe */
+  background:
+    radial-gradient(1200px 600px at 110% -10%, var(--bg-mint), transparent 60%),
+    radial-gradient(900px 520px at -10% -10%, var(--bg-amber), transparent 60%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+}
+.app-root{ display:flex; min-height:100%; flex-direction:column; position:relative }
+/* Subtle dotted pattern overlay */
+.app-root::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:-1;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><circle cx='2' cy='2' r='1' fill='%239be7c7' fill-opacity='0.25'/></svg>");
+  background-repeat: repeat; background-size: 48px 48px;
+  opacity:.5;
+}
+.app-header{
+  position:sticky; top:0; z-index:10;
+  background: color-mix(in oklab, var(--surface) 85%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom:1px solid var(--border);
+  padding: 16px 24px; display:flex; align-items:center; gap:24px; flex-wrap:wrap;
+  box-shadow: 0 4px 20px rgba(13,38,76,0.08);
+}
+.brand{
+  font-family:'Poppins', 'Inter', sans-serif; margin:0; letter-spacing:-0.3px; color:var(--text);
+  font-weight:800; font-size:24px;
+  background:linear-gradient(135deg, var(--primary), var(--primary-700));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.nav{ display:flex; gap:6px; flex-wrap:wrap }
+.nav a{ position:relative; color:var(--muted); text-decoration:none; padding:10px 14px; border-radius:10px; font-weight:600; font-size:15px; transition:all .2s }
+.nav a:hover{ color:var(--text); background:rgba(255,117,31,0.08) }
+.nav a.active{ color:var(--primary); background:rgba(255,117,31,0.12) }
+.nav a.active::after{ content:""; position:absolute; left:14px; right:14px; bottom:2px; height:3px; background:var(--primary); border-radius:3px; box-shadow:0 2px 4px rgba(255,117,31,0.3) }
+.container{ max-width:100%; margin:0; padding:20px 16px }
+.app-footer{ text-align:center; padding:20px; color:var(--muted) }
+
+.page-header{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:20px; padding-bottom:12px; border-bottom:2px solid var(--border) }
+.page-header h2{ margin:0; font-size:28px; font-weight:700; color:var(--text); letter-spacing:-0.5px }
+.grid.two{ display:grid; grid-template-columns:1fr; gap:16px }
+@media(min-width: 900px){ .grid.two{ grid-template-columns: 1fr 1fr } }
+.card{ background: color-mix(in oklab, var(--surface) 95%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border:1px solid var(--border); border-radius:16px; padding:24px; box-shadow: 0 10px 40px rgba(13,38,76,0.1), 0 2px 8px rgba(13,38,76,0.06); transition:box-shadow .3s, transform .3s }
+.card:hover{ box-shadow: 0 12px 48px rgba(13,38,76,0.12), 0 4px 12px rgba(13,38,76,0.08) }
+
+.form-row{ display:grid; gap:10px; margin-bottom:14px }
+.form-row.two{ grid-template-columns: 1fr 1fr; gap:12px }
+label{ font-weight:600; color:var(--text); font-size:14px; margin-bottom:4px; display:block }
+input, select{ padding:12px 14px; border:1px solid var(--border); border-radius:10px; background:#fff; font-family:inherit; font-size:15px; transition:border-color .2s, box-shadow .2s, transform .1s }
+input:focus, select:focus{ outline:none; border-color:var(--primary); box-shadow:0 0 0 4px var(--ring); transform:translateY(-1px) }
+input[type="number"]{ font-variant-numeric:tabular-nums }
+input::placeholder{ color:var(--muted); opacity:0.6 }
+
+.btn{ appearance:none; border:1px solid var(--border); background:var(--surface); padding:10px 16px; border-radius:10px; cursor:pointer; font-weight:600; font-size:14px; color:var(--text); transition:all .15s ease; box-shadow:0 1px 3px rgba(13,38,76,0.08) }
+.btn:hover{ background:#f9fafb; transform:translateY(-1px); box-shadow:0 2px 6px rgba(13,38,76,0.12) }
+.btn:active{ transform:translateY(0px); box-shadow:0 1px 2px rgba(13,38,76,0.1) }
+.btn:disabled{ opacity:0.5; cursor:not-allowed; transform:none !important }
+.btn.primary{ background:linear-gradient(135deg, #ff751f, #e66510); color:white; border-color:transparent; box-shadow:0 2px 8px rgba(255,117,31,0.25) }
+.btn.primary:hover{ filter:brightness(1.05); box-shadow:0 4px 12px rgba(22,163,74,0.35) }
+.btn.danger{ background:linear-gradient(135deg, #f87171, #ef4444); color:white; border-color:transparent; box-shadow:0 2px 8px rgba(239,68,68,0.25) }
+.btn.danger:hover{ filter:brightness(1.05); box-shadow:0 4px 12px rgba(239,68,68,0.35) }
+
+.table{ width:100%; border-collapse:separate; border-spacing:0 8px }
+.table thead th{ text-align:left; padding:10px 12px; color:var(--muted); font-weight:700; border-bottom:2px solid var(--border); vertical-align:middle; background:var(--surface) }
+.table tbody tr{ background:var(--surface); box-shadow: 0 2px 8px rgba(13,38,76,0.06); border-radius:10px; transition:transform .1s, box-shadow .2s }
+.table tbody tr:hover{ transform:translateY(-1px); box-shadow: 0 4px 12px rgba(13,38,76,0.12) }
+.table tbody tr td:first-child{ border-top-left-radius:10px; border-bottom-left-radius:10px }
+.table tbody tr td:last-child{ border-top-right-radius:10px; border-bottom-right-radius:10px }
+.table td{ padding:12px 12px; border-bottom:1px solid var(--border); vertical-align:middle }
+.actions{ display:flex; gap:8px; align-items:center; flex-wrap:wrap }
+
+/* Sticky header and sorting */
+.table.sticky-head thead th{ position:sticky; top:0; z-index:5; box-shadow:0 2px 4px rgba(13,38,76,0.08) }
+.sortable{ cursor:pointer; user-select:none; transition:color .2s }
+.sortable:hover{ color:var(--text) }
+.sort-arrow{ margin-left:6px; font-size:14px; color:var(--primary); font-weight:bold }
+
+/* Row highlights for stock status */
+tbody tr.row-low td{ background:linear-gradient(90deg, #fffbeb, #ffffff) !important }
+tbody tr.row-out td{ background:linear-gradient(90deg, #fef2f2, #ffffff) !important }
+
+/* Product name wrapping */
+.prod-name{ display:block; min-width:0; white-space:normal; word-break:break-word; line-height:1.4; font-weight:500 }
+
+/* Column widths for products table */
+.table.sticky-head thead th:nth-child(1),
+.table.sticky-head tbody td:nth-child(1){ width:40%; min-width:200px }
+.table.sticky-head thead th:nth-child(2),
+.table.sticky-head tbody td:nth-child(2){ width:11%; min-width:100px }
+.table.sticky-head thead th:nth-child(3),
+.table.sticky-head tbody td:nth-child(3){ width:13%; min-width:120px }
+.table.sticky-head thead th:nth-child(4),
+.table.sticky-head tbody td:nth-child(4){ width:15%; min-width:140px }
+.table.sticky-head thead th:nth-child(5),
+.table.sticky-head tbody td:nth-child(5){ width:11%; min-width:100px }
+.table.sticky-head thead th:nth-child(6),
+.table.sticky-head tbody td:nth-child(6){ width:auto; white-space:nowrap }
+
+/* Table footer for pagination */
+.table-footer{ display:flex; align-items:center; justify-content:space-between; padding:14px 8px; border-top:2px solid var(--border); margin-top:12px; flex-wrap:wrap; gap:12px; background:var(--surface); border-radius:10px }
+.table-footer select{ padding:8px 12px; font-size:14px }
+.table-footer .btn{ padding:8px 16px }
+
+@media (max-width: 900px){
+  .table.sticky-head thead th:nth-child(1),
+  .table.sticky-head tbody td:nth-child(1){ width:50% }
+  .table{ border-spacing:0 6px }
+  .table td{ padding:10px 8px; font-size:14px }
+  .table thead th{ padding:8px 8px }
+}
+
+.badge{ display:inline-block; font-size:11px; font-weight:700; padding:5px 11px; border-radius:999px; border:1px solid var(--border); margin-left:6px; text-transform:uppercase; letter-spacing:0.3px }
+.badge.warn{ background:linear-gradient(135deg, #fef3c7, #fde68a); border-color:#f59e0b; color:#92400e }
+.badge.danger{ background:linear-gradient(135deg, #fee2e2, #fecaca); border-color:#ef4444; color:#991b1b }
+.alert{ padding:14px 16px; border-radius:12px; border:1px solid var(--border); background:#f9fafb; box-shadow:0 2px 8px rgba(13,38,76,0.06); font-weight:500 }
+.alert.warn{ background:linear-gradient(135deg, #fffbeb, #fef3c7); border-color:#fde68a; color:#92400e }
+.muted{ color:var(--muted) }
+
+/* Product grid */
+.product-grid{ display:grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap:14px }
+@media(min-width: 640px){ .product-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media(min-width: 1024px){ .product-grid{ grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+.product-card{ display:flex; flex-direction:column; border:1px solid var(--border); border-radius:14px; overflow:hidden; background:var(--surface); box-shadow: 0 6px 20px rgba(13,38,76,0.06) }
+.product-card .thumb{ position:relative; background:#f3f4f6; aspect-ratio: 16 / 9; display:flex; align-items:center; justify-content:center }
+.product-card .thumb img{ width:100%; height:100%; object-fit:cover }
+.product-card .thumb .no-thumb{ color:var(--muted); font-size:14px }
+.product-card .ribbon{ position:absolute; top:10px; left:10px; font-size:12px; padding:4px 8px; border-radius:8px; background:#fffbeb; border:1px solid #fde68a; color:#92400e }
+.product-card .ribbon.danger{ background:#fef2f2; border-color:#fecaca; color:#991b1b }
+.product-card .meta{ padding:12px 14px; display:flex; flex-direction:column; gap:8px }
+.product-card .title-row{ display:flex; align-items:center; justify-content:space-between; gap:8px }
+.product-card .name{ font-size:16px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.product-card .chips{ display:flex; flex-wrap:wrap; gap:8px }
+.chip{ display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border:1px solid var(--border); border-radius:999px; font-size:12px; background:#fff }
+.chip.muted{ background:#f8fafc }
+.chip.ok{ background:#ecfdf5; border-color:#bbf7d0; color:#065f46 }
+.chip.danger{ background:#fef2f2; border-color:#fecaca; color:#991b1b }
+.product-card .stock-row{ display:flex; align-items:center; justify-content:space-between; color:var(--muted) }
+.product-card .actions-row{ display:flex; gap:8px; padding:12px 14px; border-top:1px solid var(--border) }
+.product-card.is-out{ opacity:0.85 }
+
+/* layout */
+.app-root{ display:flex; min-height:100%; flex-direction:column }
+main.container{ flex:1; width:100% }
+
+/* Toasts */
+.toast-container{ position:fixed; right:20px; bottom:20px; display:grid; gap:10px; z-index:50 }
+.toast{ padding:12px 16px; border-radius:12px; color:#0f172a; background:#fff; border:1px solid var(--border); box-shadow:0 10px 30px rgba(13,38,76,0.15); min-width: 240px; font-weight:500; display:flex; align-items:center; gap:10px; animation:slideIn .3s ease }
+.toast.success{ background:linear-gradient(135deg, #ecfdf5, #d1fae5); border-color:#10b981; color:#065f46 }
+.toast.info{ background:linear-gradient(135deg, #eff6ff, #dbeafe); border-color:#3b82f6; color:#1e40af }
+.toast.error{ background:linear-gradient(135deg, #fef2f2, #fee2e2); border-color:#ef4444; color:#991b1b }
+
+@keyframes slideIn{
+  from{ transform:translateX(400px); opacity:0 }
+  to{ transform:translateX(0); opacity:1 }
+}
+
+/* Dashboard Animations */
+@keyframes fadeInUp{
+  from{ 
+    transform:translateY(20px); 
+    opacity:0 
+  }
+  to{ 
+    transform:translateY(0); 
+    opacity:1 
+  }
+}
+
+@keyframes scaleIn{
+  from{ 
+    transform:scale(0.95); 
+    opacity:0 
+  }
+  to{ 
+    transform:scale(1); 
+    opacity:1 
+  }
+}
+
+@keyframes slideInLeft{
+  from{ 
+    transform:translateX(-30px); 
+    opacity:0 
+  }
+  to{ 
+    transform:translateX(0); 
+    opacity:1 
+  }
+}
+
+@keyframes slideInRight{
+  from{ 
+    transform:translateX(30px); 
+    opacity:0 
+  }
+  to{ 
+    transform:translateX(0); 
+    opacity:1 
+  }
+}
+
+@keyframes pulse{
+  0%, 100%{ 
+    transform:scale(1); 
+    opacity:1 
+  }
+  50%{ 
+    transform:scale(1.05); 
+    opacity:0.9 
+  }
+}
+
+@keyframes shimmer{
+  0%{ background-position: -1000px 0 }
+  100%{ background-position: 1000px 0 }
+}
+
+/* Dashboard KPI Cards */
+.kpi-card{
+  animation: fadeInUp 0.6s ease-out backwards;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.kpi-card:nth-child(1){ animation-delay: 0.05s }
+.kpi-card:nth-child(2){ animation-delay: 0.1s }
+.kpi-card:nth-child(3){ animation-delay: 0.15s }
+.kpi-card:nth-child(4){ animation-delay: 0.2s }
+.kpi-card:nth-child(5){ animation-delay: 0.25s }
+.kpi-card:nth-child(6){ animation-delay: 0.3s }
+
+.kpi-card:hover{
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.kpi-value{
+  animation: scaleIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  animation-delay: 0.4s;
+}
+
+/* Dashboard Sections */
+.dashboard-section{
+  animation: fadeInUp 0.7s ease-out backwards;
+}
+
+.dashboard-section:nth-child(odd){
+  animation: slideInLeft 0.7s ease-out backwards;
+}
+
+.dashboard-section:nth-child(even){
+  animation: slideInRight 0.7s ease-out backwards;
+}
+
+/* Table Row Animations */
+.animated-table tbody tr{
+  animation: fadeInUp 0.4s ease-out backwards;
+}
+
+.animated-table tbody tr:nth-child(1){ animation-delay: 0.05s }
+.animated-table tbody tr:nth-child(2){ animation-delay: 0.08s }
+.animated-table tbody tr:nth-child(3){ animation-delay: 0.11s }
+.animated-table tbody tr:nth-child(4){ animation-delay: 0.14s }
+.animated-table tbody tr:nth-child(5){ animation-delay: 0.17s }
+.animated-table tbody tr:nth-child(6){ animation-delay: 0.20s }
+.animated-table tbody tr:nth-child(7){ animation-delay: 0.23s }
+.animated-table tbody tr:nth-child(8){ animation-delay: 0.26s }
+.animated-table tbody tr:nth-child(9){ animation-delay: 0.29s }
+.animated-table tbody tr:nth-child(10){ animation-delay: 0.32s }
+
+.animated-table tbody tr:hover{
+  transform: scale(1.01);
+  background: var(--bg-mint);
+  transition: all 0.2s ease;
+}
+
+/* Chart Container Animation */
+.chart-container{
+  animation: scaleIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  animation-delay: 0.3s;
+}
+
+/* Badge Pulse Effect */
+.badge.pulse{
+  animation: pulse 2s infinite;
+}
+
+/* Loading Shimmer */
+.shimmer{
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Hover Effects for Cards */
+.card{
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 12px 48px rgba(13,38,76,0.12), 0 4px 12px rgba(13,38,76,0.08);
+}
+
+/* Button Animations */
+.btn{
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before{
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn:active::before{
+  width: 300px;
+  height: 300px;
+}
+
+.btn:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.btn:active{
+  transform: translateY(0);
+}
+
+/* Smooth Transitions for Filters */
+select, input{
+  transition: all 0.2s ease;
+}
+
+select:hover, input:hover{
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+/* Page Header Animation */
+.page-header{
+  animation: slideInLeft 0.6s ease-out;
+}
+
+/* Number Counter Animation */
+@keyframes countUp{
+  from{ opacity: 0; transform: translateY(10px) }
+  to{ opacity: 1; transform: translateY(0) }
+}
+
+.counter{
+  animation: countUp 0.5s ease-out;
+}
+
+/* Sticky actions */
+.sticky-actions{ background: var(--surface); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); padding:16px; margin-top: 12px; border-top:2px solid var(--border); border-radius:12px; box-shadow:0 -4px 20px rgba(13,38,76,0.12) }
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0b1220;
+    --surface:#0f172a;
+    --text:#e5e7eb;
+    --muted:#94a3b8;
+    --border:#1f2937;
+    --bg-mint: rgba(34,197,94,0.12);
+    --bg-amber: rgba(245,158,11,0.12);
+    --bg-top:#0b1220; --bg-bottom:#0c1322;
+  }
+  .toast{ color:#e5e7eb }
+}
+
+/* Respect reduced motion (no animated backgrounds added, but keep hook for future) */
+@media (prefers-reduced-motion: reduce){
+  .app-root::before{ opacity:.35 }
+}
+
+/* Spinner animation */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Bounce animation for success icons */
+@keyframes bounce {
+  0%, 100% { 
+    transform: translateY(0); 
+  }
+  50% { 
+    transform: translateY(-10px); 
+  }
+}
+
+/* Slide left animation for arrow */
+@keyframes slideLeft {
+  0%, 100% { 
+    transform: translateX(0); 
+    opacity: 1;
+  }
+  50% { 
+    transform: translateX(-15px); 
+    opacity: 0.7;
+  }
+}
+
+/* Slide up animation for warning banner */
+@keyframes slideUp {
+  from {
+    transform: translateY(100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Float animation for background elements */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+/* Pulse animation for badges */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
